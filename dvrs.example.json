@@ -1,0 +1,53 @@
+{
+  "app_title": "NVR CAMERA HUB",
+  "host": "127.0.0.1",
+  "port": 8085,
+  "go2rtc_port": 1984,
+  "max_concurrent_remux": 4,
+  "dvrs": [
+    {
+      "id": "nvr1",
+      "name": "Main Building NVR (Dahua / Lorex)",
+      "type": "dahua",
+      "host": "192.168.1.200",
+      "http_port": 80,
+      "rtsp_port": 554,
+      "username": "viewer",
+      "password": "CHANGE_ME",
+      "cameras": [
+        {"channel": 1, "name": "Front Entrance"},
+        {"channel": 2, "name": "Parking Lot West"},
+        {"channel": 3, "name": "Loading Dock"},
+        {"channel": 4, "name": "Lobby"}
+      ]
+    },
+    {
+      "id": "dvr2",
+      "name": "Outbuilding BNC DVR (Tigersecu / Novatek)",
+      "type": "tigersecu",
+      "web_url": "https://192.168.1.210/login.html",
+      "host": "192.168.1.210",
+      "http_port": 443,
+      "rtsp_port": 554,
+      "username": "admin",
+      "password": "CHANGE_ME",
+      "cameras": [
+        {"channel": 1, "name": "North Gate"},
+        {"channel": 2, "name": "Storage Shed"}
+      ]
+    },
+    {
+      "id": "rtsp1",
+      "name": "Standalone IP Cameras (Generic RTSP)",
+      "type": "rtsp",
+      "cameras": [
+        {
+          "channel": 1,
+          "name": "Driveway Cam",
+          "sub_url": "rtsp://viewer:CHANGE_ME@192.168.1.220:554/h264Preview_01_sub",
+          "main_url": "rtsp://viewer:CHANGE_ME@192.168.1.220:554/h264Preview_01_main"
+        }
+      ]
+    }
+  ]
+}

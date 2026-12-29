@@ -1,0 +1,21 @@
+[Unit]
+Description=NVR Camera Hub — Multi-Cam Wall & Lossless DHAV->MP4 Reviewer
+After=network-online.target go2rtc.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=camhub
+Group=camhub
+WorkingDirectory=/opt/nvr-camera-hub
+Environment=CAMHUB_CONFIG=/etc/nvr-camera-hub/dvrs.json
+ExecStart=/usr/bin/python3 /opt/nvr-camera-hub/camera_hub.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,17 @@
+# Real NVR/DVR credentials and generated stream configs
+dvrs.json
+go2rtc.yaml
+*.bak
+*.bak.*
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# OS / Editor
+.DS_Store
+*.swp
+.vscode/
+.idea/
